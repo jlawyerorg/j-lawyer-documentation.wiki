@@ -1,0 +1,26 @@
+'''Hinweis: dieser Artikel beschreibt wie man auf alle Dateien der j-lawyer.BOX zugreift, bspw. für administrative Zwecke oder zur Fehleranalyse. Der Zugriff auf die eingerichteten Dateifreigaben ist wesentlich einfacher und funktioniert mit Bordmitteln auf allen großen Plattformen (Windows, Linux, macOS).'''
+
+Soll unter macOS "Finder-ähnlich" auf Daten der j-lawyer.BOX zugegriffen werden, so ist folgendes Vorgehen möglich:
+
+* Installation von Cyberduck https://cyberduck.io/index.de.html?l=de
+* "Open Connection" links oben
+* ganz oben Auswahl "SFTP (SSH File Transfer Protocol)"
+  * Server: j-lawyer-box.local
+  * Username: root
+  * Password: das auf der j-lawyer.BOX Identity Card dokumentierte Passwort für den Betriebssystemnutzer "root"
+  * alle weiteren Einstellungen bleiben unverändert
+
+Bei der ersten Verbindung kann eine Warnung "unknown fingerprint" erscheinen. In diesem Dialog bitte "Always" anhaken und "Allow" klicken.
+
+Sollte eine Verbindung nicht funktionieren, dann bitte als Server "j-lawyer-box" anstelle von "j-lawyer-box.local" nutzen.
+
+Im Kopfbereich kann anschließend in der Ordnderstruktur der j-lawyer.BOX navigiert werden. Hier einige "prominente" Ordner als Referenz:
+
+* j-lawyer.org Server-Wurzelverzeichnis: /usr/local/j-lawyer-server
+* j-lawyer.BOX Dateifreigaben: /usr/local/j-lawyer-server/samba
+* j-lawyer.org Datensicherungen: /usr/local/j-lawyer-server/backups
+* j-lawyer.org Datenverzeichnis: /usr/local/j-lawyer-server/j-lawyer-data, u.a. mit Unterverzeichnis "templates" für die Dokumentvorlagen
+
+Werden auf diesem Weg neue Dateien auf die Box transferiert (bspw. Vorlagen), so ist zu beachten dass diese dem Nutzer "root" gehören. In Cyberduck können über rechte Maustaste und "Info" oder "Preferences" die Berechtigungen für Dateien geändert werden, sodass auch andere Nutzer die Dateien lesen und schreiben können. Der j-lawer.org Serverdienst läuft unter einem dedizierten Nutzer "j-lawyer-server".
+
+'''Bitte mit Sorgfalt agieren, wenn auf diesem Weg auf der j-lawyer.BOX gearbeitet wird.'''
