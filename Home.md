@@ -3,7 +3,7 @@
 
 # Installation
 ## Linux
-* CentOS
+* [CentOS](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/Installation---Linux---CentOS)
 * Debian9
 ## Mac
 ## Windows
