@@ -1,0 +1,130 @@
+Die folgende Anleitung beschreibt wie man 
+
+* eine externe Festplatte automatisch ein- und ausbindet
+* den Speicherplatz als Dateifreigabe für eine Nutzung im Netzwerk konfiguriert
+
+'''Voraussetzungen:'''
+
+* Grundkenntnisse im Umgang mit Linux Terminal
+* root-Zugangsdaten
+* eine externe USB-Festplatte mit *separater Stromversorgung*, formatiert mit Ext4- oder FAT-Dateisystem
+
+'''Automatisches Einbinden der Festplatte'''
+
+per SSH mit der Box verbinden
+
+* Windows: putty verwenden und als Nutzer "root" mit dem Host "j-lawyer-box" verbinden
+* Linux, macOS: Terminal öffnen, dann 
+
+{{{
+ssh root@j-lawyer-box
+}}}
+
+
+AutoFS installieren
+
+{{{
+sudo apt-get install autofs
+}}}
+
+Mountpunkt für die Festplatte erstellen
+
+
+{{{
+mkdir /automount
+}}}
+
+
+Automount-Konfiguration erweitern
+
+
+{{{
+mcedit /etc/auto.master
+}}}
+
+In der auto.master wird direkt NACH der Zeile 
+
+{{{
+#/misc	/etc/auto.misc
+}}}
+folgende zusätzliche Zeile eingefügt:
+
+{{{
+/automount /etc/auto.automount --timeout=20 --ghost
+}}}
+
+
+Ermitteln der Kennung der externen Platte:
+
+* Festplatte anschliessen und einschalten
+* anschliessend die sogenannte UUID ermitteln:
+
+{{{
+sudo blkid -o list -w /dev/null
+}}}
+ 
+Es erscheint eine Tabelle angeschlossener Speichergeräte, eines davon (auf einer j-lawyer.BOX in der Regel das Device /dev/sda1) ist als "not mounted" angegeben. 
+
+Automatisches Einbinden für dieses Gerät konfigurieren
+
+* die Parameter sind abhängig vom verwendeten Dateisystem. Anbei Beispiele:
+* Ext4
+{{{
+usb-extern -fstype=ext4,rw,noatime,data=journal,commit=1 :/dev/disk/by-uuid/6cdea3e7-d97c-4a0d-b909-5a000f48a88a
+}}}
+* FAT
+{{{
+usb-extern -fstype=vfat,sync,uid=0,gid=46,umask=007 :/dev/disk/by-uuid/6cdea3e7-d97c-4a0d-b909-5a000f48a88a
+}}}
+
+
+Der hintere Teil nach /by-uuid/ ist durch die ID Ihrer Festplatte zu ersetzen. Die Zeile wird dann eingetragen in /etc/auto.automount. Die Zeile mit einem Zeilenumbruch abschließen (d.h. Datei endet mit neuer, leerer Zeile).
+{{{
+mcedit /etc/auto.automount
+}}}
+
+Der AutoFS-Dienst wird danach neu gestartet:
+{{{
+sudo service autofs restart
+}}}
+ 
+Nun die USB-Platte einmal ab- und wieder anstecken. Danach ist die Festplatte einsatzbereit.  Ein Einbinden findet erst dann statt, wenn auf das Verzeichnis zugegriffen wird, bspw. mit 
+
+{{{
+ls /automount/usb-extern
+}}}
+
+'''Freigabe im Netzwerk'''
+
+
+{{{
+mcedit /etc/samba/smb.conf
+}}}
+
+Dort am Ende der Datei folgendes einfügen:
+{{{
+[j-lawyer-usb-extern]
+   comment = externer Speicher der j-lawyer-BOX
+   path = /automount/usb-extern
+   read only = no
+   create mask = 0777
+   directory mask = 0777
+   force group = users
+   force user = j-lawyer-server
+   writeable = yes
+   public = yes
+   guest ok = yes
+   veto files = /._*/
+   delete veto files = yes
+}}}
+
+
+Danach ist der Dateifreigabedienst neu zu starten:
+{{{
+sudo service smbd restart
+}}}
+
+Terminalsitzung beenden
+{{{
+exit
+}}}
