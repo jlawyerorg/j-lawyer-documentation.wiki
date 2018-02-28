@@ -1,0 +1,28 @@
+Sollen die Dokumentvorlagen auf der j-lawyer.BOX im Netzwerk freigegeben werden, so ist am Ende der Datei /etc/samba/smb.conf eine Leerzeile und danach folgender Abschnitt einzufügen:
+
+{{{
+
+[j-lawyer-vorlagen]
+   comment = Dokumentvorlagen auf der j-lawyer-BOX
+   path = /usr/local/j-lawyer-server/j-lawyer-data/templates
+   read only = no
+   create mask = 0777
+   directory mask = 0777
+   force group = users
+   force user = j-lawyer-server
+   writeable = yes
+   public = yes
+   guest ok = yes
+   veto files = /._*/
+   delete veto files = yes
+}}}
+
+Anschließend den Freigabedienst mit 
+
+
+{{{
+sudo service smbd restart
+}}}
+
+
+neustarten.
