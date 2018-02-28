@@ -1,0 +1,21 @@
+Debian 9 liefert MariaDB als Standard-Datenbank aus, daher ist ein manuelles Installieren von MySQL notwendig:
+
+Hier das Vorgehen zum Installieren von Oracle MySQL:
+
+* in der Datei /etc/apt/sources.list.d/mysql.list folgende Zeile einfügen
+
+{{{
+deb http://repo.mysql.com/apt/debian/ stretch mysql-5.7
+}}}
+
+Danach wie folgt installieren:
+ 
+{{{
+apt install apt-transport-https dirmngr
+apt-key adv --keyserver pgp.mit.edu --recv-keys 5072E1F5
+apt update
+apt install mysql-community-client mysql-community-server
+}}}
+
+
+Im Anschluss den j-lawyer.org Server wie gehabt installieren.
