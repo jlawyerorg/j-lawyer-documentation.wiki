@@ -1,0 +1,69 @@
+Die Dienste der j-lawyer.BOX sind an eine bestimmte IP gebunden, welche im Rahmen der Inbetriebnahme über die Administrationsoberfläche definiert wird. Wird die Box später in einem anderen Netzwerk angebunden oder erhält aus anderen Gründen eine abweichende IP, so ist der j-lawyer.org Serverdienst der Box nicht mehr erreichbar. In diesem Fall ist wie folgt zu verfahren:
+
+* ein Terminal öffnen (Linux/macOS) bzw. Putty starten (Windows, putty.exe ist zu finden in der Freigabe der Box: \\j-lawyer-box\j-lawyer-share\j-lawyer-client)
+* Nutzername: root, Passwort ist zu finden auf der "j-lawyer.BOX Identity Card" unter "Betriebssystemnutzer" - der Teil nach dem Schrägstrich. (root/strenggeheim bedeutet Nutzername=root, Passwort=strenggeheim)
+Windows: zu Host "j-lawyer-box" verbinden[[BR]]
+
+Linux: 
+{{{
+ssh root@j-lawyer-box
+}}}
+
+macOS: 
+{{{
+ssh root@j-lawyer-box.local
+}}}
+
+{{{
+cd /usr/local/j-lawyer-server/wildfly-9.0.2.Final/standalone/configuration/
+}}}
+
+{{{
+mcedit standalone-full.xml
+}}}
+* F7, Suche nach "interfaces" (ohne Anführungszeichen)
+* es erscheint ein Abschnitt in dem die (alte) IP der Box an drei Stellen erscheint:
+
+{{{
+    <interfaces>
+        <interface name="management">
+            <inet-address value="192.168.178.37"/>
+        </interface>
+        <interface name="public">
+            <inet-address value="192.168.178.37"/>
+        </interface>
+        <interface name="unsecure">
+            <inet-address value="192.168.178.37"/>
+        </interface>
+    </interfaces>
+}}}
+
+
+* Ersetzen der bisherigen IP durch die neue, bspw. wie folgt:
+
+
+{{{
+    <interfaces>
+        <interface name="management">
+            <inet-address value="192.168.1.20"/>
+        </interface>
+        <interface name="public">
+            <inet-address value="192.168.1.20"/>
+        </interface>
+        <interface name="unsecure">
+            <inet-address value="192.168.1.20"/>
+        </interface>
+    </interfaces>
+}}}
+
+* Edit mit F10 beenden, bei Rückfrage das Speichern der Datei bestätigen
+
+{{{
+sudo service j-lawyer-server restart
+}}}
+ 
+{{{
+quit
+}}}
+
+Anschliessend ist eine Anmeldung des j-lawyer.org Clients mit der Box wieder möglich.
