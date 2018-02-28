@@ -15,7 +15,7 @@
 ## Tipps
 * [Externe USB-Platte](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---Externe-USB-Platte)
 * [Feste IP](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---Feste-IP)
-* SshDateiZugriffAufMacOs
+* [SSH-Dateizugriff auf macOS](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---SSH-Dateizugriff-auf-macOS)
 * VorlagenFreigabe
 ## Troubleshooting
 * NichtErreichbarNachIpAenderung
