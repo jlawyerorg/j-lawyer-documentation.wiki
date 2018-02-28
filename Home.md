@@ -1,5 +1,5 @@
 # Anforderungen
-* Finanzen
+* [Finanzen](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/Finanzen)
 
 # Installation
 ## Linux
