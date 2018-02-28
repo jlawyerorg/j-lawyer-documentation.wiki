@@ -14,7 +14,7 @@
 # j-lawyer.BOX
 ## Tipps
 * [Externe USB-Platte](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---Externe-USB-Platte)
-* FesteIp
+* [Feste IP](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---Feste-IP)
 * SshDateiZugriffAufMacOs
 * VorlagenFreigabe
 ## Troubleshooting
