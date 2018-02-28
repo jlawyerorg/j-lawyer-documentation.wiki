@@ -18,4 +18,4 @@
 * [SSH-Dateizugriff auf macOS](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---SSH-Dateizugriff-auf-macOS)
 * [Vorlagenverzeichnis freigeben](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Tipps---Vorlagenverzeichnis-freigeben)
 ## Troubleshooting
-* NichtErreichbarNachIpAenderung
+* [Nicht mehr erreichbar nach IP-Änderung](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/j-lawyer.BOX---Troubleshooting---Nicht-mehr-erreichbar-nach-IP-%C3%84nderung)
