@@ -1,0 +1,82 @@
+Anpassungen die zur Installation auf CentOS notwendig sind
+
+Quelle: Tutorial via Forum, von Nutzer "An": http://www.j-lawyer.org/?topic=installation-unter-centos
+
+Für die Installation des Servers unter CentOS (und unter Fedora oder RedHat) sind einige kleine Anpassungen notwendig.
+Zunächst muss der Server ganz normal mit dem Debian/Ubuntu installer installiert werden. Folgende Dateien müssen dann noch angepasst werden:
+
+In der Datei
+
+{{{
+/opt/j-lawyer-server/wildfly-9.0.2.Final/bin/init.d/jlawyer-wildfly.conf
+}}}
+
+
+muss die Zeile:
+
+{{{
+#JAVA_HOME=“/usr/lib/jvm/default-java“
+}}}
+
+geändert werden in:
+
+{{{
+JAVA_HOME=“/usr/lib/jvm/jre“
+}}}
+
+
+und die Zeile:
+
+{{{
+JBOSS_HOME=“WILDFLYDIR“
+}}}
+
+geändert werden in:
+
+{{{
+#JBOSS_HOME=“WILDFLYDIR“
+}}}
+
+
+In der Datei
+
+{{{
+/opt/j-lawyer-server/wildfly-9.0.2.Final/bin/init.d/wildfly-initredhat.sh
+}}}
+
+muss die Zeile:
+
+{{{
+JBOSS_CONF=“/etc/default/wildfly.conf“
+}}}
+
+ersetzt werden durch:
+
+{{{
+JBOSS_CONF=“/opt/j-lawyer-server/wildfly-9.0.2.Final/bin/init.d/jlawyer-wildfly.conf“
+}}}
+
+
+und die Zeile:
+
+{{{
+JBOSS_HOME=/opt/wildfly
+}}}
+
+ersetzt werden durch
+
+{{{
+JBOSS_HOME=/opt/j-lawyer-server/wildfly-9.0.2.Final
+}}}
+
+
+Dann die Datei
+
+{{{
+/opt/j-lawyer-server/wildfly-9.0.2.Final/bin/init.d/wildfly-initredhat.sh
+}}}
+
+unter dem Namen j-lawyer-server nach /etc/init.d/ kopieren und die
+dortige j-lawyer-server ersetzen.
+
+Dann funktioniert der Start wie in der Dokumentation beschrieben.
