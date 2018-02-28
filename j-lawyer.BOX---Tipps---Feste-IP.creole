@@ -1,0 +1,29 @@
+Hinweis: bei Fehlkonfigurationen kann man sich aus der j-lawyer.BOX "aussperren" und kann dann nur noch mit Anschluss von Monitor und Tastatur eine Korrektur der Konfigurationen vornehmen.
+
+Soll die IP der j-lawyer.BOX fest vergeben werden statt von einem DHCP-Server, so ist wie folgt zu verfahren:
+
+* per SSH als root mit der box verbinden: ssh root@j-lawyer-box
+* mcedit /etc/network/interfaces.d/eth0
+* Datei wie folgt bearbeiten:
+
+
+{{{
+auto eth0
+iface eth0 inet static
+  address 192.168.178.45/24
+  gateway 192.168.178.1
+  dns-nameservers 8.8.8.8 8.8.4.4
+}}}
+
+
+Bei "address" die gewünschte IP eingeben. "gateway" ist das Netzwerkgerät über welches ein Internetzugriff realisiert werden soll, in der Regel ein Router. Die hier aufgeführten "dns-nameservers" sind zur Namensauflösung notwendig und können unverändert übernommen werden, sofern man die öffentlichen DNS-Server von Google verwenden kann oder möchte. Anderenfalls wäre auch hier die IP des Routers einzutragen. 
+
+* mcedit beenden, Datei speichern
+* j-lawyer.BOX herunterfahren: sudo shutdown now
+* j-lawyer.BOX kurz vom Strom trennen, wieder anstecken
+* die Box fährt nun mit der neuen IP hoch
+
+
+Verweise:
+https://wiki.ubuntuusers.de/interfaces/
+https://wiki.ubuntuusers.de/interfaces/#NetworkManager-deaktivieren
