@@ -9,7 +9,7 @@
 ## Windows
 
 # Tipps-Tricks
-* FernzugriffOhneVPN
+* [Fernzugriff ohne VPN](https://github.com/jlawyerorg/j-lawyer-documentation/wiki/Tipps-Tricks-Fernzugriff-ohne-VPN)
 
 # j-lawyer.BOX
 ## Tipps
