@@ -57,3 +57,6 @@ Danach
 {{{
 netplan apply
 }}}
+
+Verweise:
+https://wiki.ubuntuusers.de/Netplan/
