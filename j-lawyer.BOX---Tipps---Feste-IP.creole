@@ -27,3 +27,33 @@ Bei "address" die gewünschte IP eingeben. "gateway" ist das Netzwerkgerät übe
 Verweise:
 https://wiki.ubuntuusers.de/interfaces/
 https://wiki.ubuntuusers.de/interfaces/#NetworkManager-deaktivieren
+
+**Ubuntu 18.04 und neuer: Netplan**
+
+/etc/resolv.conf darf ausschliesslich diese Zeilen beinhalten:
+
+{{{
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+}}}
+
+/etc/netplan/01-netcfg.yaml
+
+{{{
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp3s0:
+      addresses:
+        - 192.168.178.55/24
+      dhcp4: no
+      gateway4: 192.168.178.1
+      nameservers:
+        addresses: [8.8.8.8,8.8.4.4]
+}}}
+
+Danach 
+{{{
+netplan apply
+}}}
